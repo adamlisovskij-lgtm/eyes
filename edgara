@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCR Color Cards - Interactive Eyes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      width: 100%;
+      height: 100vh;
+    }
+    
+    .container {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .color-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .card {
+      background: #f5f1e8;
+      border-radius: 8px;
+      max-width: 340px;
+      width: 100%;
+      overflow: hidden;
+    }
+    
+    .card-inner {
+      padding: 14px;
+    }
+    
+    .monster-section {
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    
+    .eyes-container {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .eye {
+      width: 150px;
+      height: 150px;
+      background: #f5f1e8;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .pupil {
+      width: 56px;
+      height: 56px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      transition: transform 0.1s ease-out;
+    }
+    
+    .hero {
+      margin-bottom: 55px;
+    }
+    
+    .hex-code {
+      font-size: 64px;
+      font-weight: bold;
+      line-height: 68px;
+      color: #000;
+    }
+    
+    .color-name {
+      font-size: 24px;
+      font-weight: 500;
+      color: #000;
+    }
+    
+    .subtitle {
+      font-size: 16px;
+      font-weight: 500;
+      color: #000;
+    }
+    
+    @media (max-width: 1024px) {
+      .container {
+        flex-direction: column;
+      }
+      
+      .hex-code {
+        font-size: 48px;
+        line-height: 52px;
+      }
+      
+      .color-name {
+        font-size: 20px;
+      }
+      
+      .monster-section {
+        height: 250px;
+      }
+      
+      .eye {
+        width: 120px;
+        height: 120px;
+      }
+      
+      .pupil {
+        width: 45px;
+        height: 45px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="color-section" id="section1" style="background-color: #2091c8;">
+      <div class="card">
+        <div class="card-inner">
+          <div class="monster-section" style="background-color: #2091c8;">
+            <div class="eyes-container">
+              <div class="eye">
+                <div class="pupil" data-eye="1-left" style="color: #2091c8;">UCR</div>
+              </div>
+              <div class="eye">
+                <div class="pupil" data-eye="1-right" style="color: #2091c8;">UCR</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero">
+            <div class="hex-code">#2091C8</div>
+            <div class="color-name">Cyan Cornflower Blue</div>
+          </div>
+          <div class="subtitle">Pantone</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="color-section" id="section2" style="background-color: #89bf39;">
+      <div class="card">
+        <div class="card-inner">
+          <div class="monster-section" style="background-color: #89bf39;">
+            <div class="eyes-container">
+              <div class="eye">
+                <div class="pupil" data-eye="2-left" style="color: #89bf39;">UCR</div>
+              </div>
+              <div class="eye">
+                <div class="pupil" data-eye="2-right" style="color: #89bf39;">UCR</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero">
+            <div class="hex-code">#89BF39</div>
+            <div class="color-name">Yellow-Green</div>
+          </div>
+          <div class="subtitle">Pantone</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="color-section" id="section3" style="background-color: #515252;">
+      <div class="card">
+        <div class="card-inner">
+          <div class="monster-section" style="background-color: #515252;">
+            <div class="eyes-container">
+              <div class="eye">
+                <div class="pupil" data-eye="3-left" style="color: #515252;">UCR</div>
+              </div>
+              <div class="eye">
+                <div class="pupil" data-eye="3-right" style="color: #515252;">UCR</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero">
+            <div class="hex-code">#515252</div>
+            <div class="color-name">Davy's Gray</div>
+          </div>
+          <div class="subtitle">Pantone</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pupils = document.querySelectorAll('.pupil');
+    
+    document.addEventListener('mousemove', (e) => {
+      pupils.forEach(pupil => {
+        const eye = pupil.parentElement;
+        const eyeRect = eye.getBoundingClientRect();
+        const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+        const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+        
+        const dx = e.clientX - eyeCenterX;
+        const dy = e.clientY - eyeCenterY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        if (distance < 1) {
+          pupil.style.transform = 'translate(-50%, -50%)';
+          return;
+        }
+        
+        const eyeRadius = eyeRect.width / 2;
+        const pupilRadius = pupil.offsetWidth / 2;
+        const maxMovement = eyeRadius - pupilRadius - 5;
+        
+        const nx = dx / distance;
+        const ny = dy / distance;
+        
+        const moveX = Math.min(distance, maxMovement) * nx;
+        const moveY = Math.min(distance, maxMovement) * ny;
+        
+        pupil.style.transform = `translate(-50%, -50%) translate(${moveX}px, ${moveY}px)`;
+      });
+    });
+  </script>
+</body>
+</html>
